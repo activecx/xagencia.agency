@@ -1,0 +1,5 @@
+# Hide repository and deployment files from the web
+RedirectMatch 404 /(\.git|\.cpanel\.yml|README\.md|CNAME)
+
+# Index page
+DirectoryIndex index.html
