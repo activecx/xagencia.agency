@@ -57,13 +57,29 @@ This is a step-by-step guide for an assistant working in the **xagencia.pro** cP
 
 ### 5. Install the theme
 
+**Option A (recommended, no file upload needed): cPanel Git Version Control.**
+
+1. In cPanel, open **Git Version Control** and click **Create**.
+2. Fill in the form:
+   - **Clone a Repository:** on
+   - **Clone URL:** `https://github.com/activecx/xagencia.agency.git`
+   - **Repository Path:** `/home/xagenciapro/repositories/xagencia-theme`
+   - **Repository Name:** `xagencia-theme`
+3. Click **Create** and wait for the clone to finish.
+4. Click **Manage** on `xagencia-theme`, open the **Pull or Deploy** tab and click **Deploy HEAD Commit**.
+5. Check with **File Manager** that `public_html/wp-content/themes/xagencia/style.css` now exists.
+6. If the folder is not there, report the deploy log shown on that tab, then use option B.
+7. Go on with step 5's **Live Preview** below.
+
+**Option B: upload the zip.**
+
 1. Download `xagencia-theme-1.0.0.zip` from the release link at the top.
 2. In WordPress, go to **Appearance > Themes > Add New Theme > Upload Theme**, choose the zip, and click **Install Now**.
 3. If the upload is refused for size, use cPanel **File Manager** instead:
    - Upload the zip to `public_html/wp-content/themes/`.
    - **Extract** it there. The result must be the folder `public_html/wp-content/themes/xagencia/`, with `style.css` directly inside it.
-4. **Do not activate it yet.** First click **Live Preview** on the Xagencia theme and check that the home page shows the new design.
-5. Then click **Activate**.
+**Then, for either option:** do not activate it yet. In **Appearance > Themes**, first click **Live Preview** on the Xagencia theme and check that the home page shows the new design.
+Then click **Activate**.
 
 ### 6. Set the home page
 
