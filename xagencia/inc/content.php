@@ -329,11 +329,11 @@ function xagencia_tools_render() {
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" id="xa-import">';
 		wp_nonce_field( 'xa_import' );
 		echo '<input type="hidden" name="action" value="xa_import">';
-		submit_button( $running ? __( 'Importing… keep this page open', 'xagencia' ) : __( 'Import the bundled pictures', 'xagencia' ), 'primary', 'submit', false, $running ? array( 'disabled' => 'disabled' ) : array() );
+		submit_button( $running ? __( 'Importing… keep this page open', 'xagencia' ) : __( 'Import the bundled pictures', 'xagencia' ), 'primary', 'xa_go', false, $running ? array( 'disabled' => 'disabled' ) : array() );
 		echo '</form>';
 		if ( $running ) {
 			// Each round imports a small batch, then the page sends the next round by itself.
-			echo '<script>setTimeout(function(){var f=document.getElementById("xa-import");f.querySelector("[type=submit]").disabled=false;f.submit();},300);</script>';
+			echo '<script>setTimeout(function(){HTMLFormElement.prototype.submit.call(document.getElementById("xa-import"));},300);</script>';
 		}
 	} else {
 		echo '<p>' . esc_html__( 'Everything is imported. Manage the pictures under Work and Clients in the admin menu.', 'xagencia' ) . '</p>';
@@ -464,3 +464,19 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
 		}
 	);
 }
+
+/* Admin lists of Work and Clients follow the site's order (the Order box), not the date. */
+add_action(
+	'pre_get_posts',
+	function ( $query ) {
+		if ( is_admin() && $query->is_main_query() && in_array( $query->get( 'post_type' ), array( 'xa_work', 'xa_client' ), true ) && ! $query->get( 'orderby' ) ) {
+			$query->set(
+				'orderby',
+				array(
+					'menu_order' => 'ASC',
+					'ID'         => 'ASC',
+				)
+			);
+		}
+	}
+);
