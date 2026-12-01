@@ -163,7 +163,7 @@ button {
   top: 6vh;
   width: 62vmax;
   aspect-ratio: 716 / 942;
-  background: url("../assets/brand/x-mark-white.svg") center / contain no-repeat;
+  background: url("../brand/x-mark-white.svg") center / contain no-repeat;
   opacity: 0.03;
   animation: hover 22s ease-in-out infinite alternate;
 }
@@ -730,7 +730,7 @@ button {
   flex: none;
   width: 0.62em;
   height: 0.82em;
-  background: url("../assets/brand/x-mark.svg") center / contain no-repeat;
+  background: url("../brand/x-mark.svg") center / contain no-repeat;
   font-size: clamp(1.5rem, 1rem + 2.6vw, 3.25rem);
 }
 @keyframes marquee {
@@ -1526,7 +1526,7 @@ button {
   width: 46%;
   aspect-ratio: 716 / 942;
   max-width: 220px;
-  background: url("../assets/brand/x-mark-white.svg") center / contain no-repeat;
+  background: url("../brand/x-mark-white.svg") center / contain no-repeat;
   opacity: 0.14;
   transition: transform 0.6s var(--ease), opacity 0.3s;
 }

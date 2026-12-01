@@ -228,7 +228,8 @@
 
   /* ---------- Hero ---------- */
 
-  const WORDS = [
+  const CFG = window.XA_CONFIG || {};
+  const WORDS = CFG.words && CFG.words.length ? CFG.words : [
     { word: "Branding", note: "Brand strategy and identity. Brand persona and positioning.", shape: "gem" },
     { word: "Visual production", note: "Photography and video production, motion graphics, infographics and design.", shape: "camera" },
     { word: "Digital marketing", note: "Social media management, paid ads, influencer strategy and media buying.", shape: "megaphone" },
@@ -730,7 +731,7 @@
       for (let i = 0; out.length < items.length; i += 1) lists.forEach((list) => list[i] && out.push(list[i]));
       return out;
     };
-    const KIND_LABEL = { design: "Design", branding: "Branding", photography: "Photography" };
+    const KIND_LABEL = Object.assign({ design: "Design", branding: "Branding", photography: "Photography" }, (window.XA_CONFIG || {}).kinds || {});
     const byKind = {};
     Object.keys(KIND_LABEL).forEach((kind) => {
       byKind[kind] = interleave(all.filter((item) => item.kind === kind));
@@ -739,7 +740,13 @@
     });
 
     const PAGE = 12;
-    let kind = "design";
+    let kind = Object.keys(KIND_LABEL).find((k) => byKind[k] && byKind[k].length) || "design";
+    chapters.forEach((c) => {
+      const on = c.dataset.kind === kind;
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-selected", String(on));
+      c.hidden = !(byKind[c.dataset.kind] || []).length;
+    });
     let shown = PAGE;
     let columns = 0;
     const columnCount = () => (window.innerWidth >= 1100 ? 4 : window.innerWidth >= 640 ? 3 : 2);
@@ -761,7 +768,7 @@
         button.style.setProperty("--i", String(i % PAGE));
         button.setAttribute("aria-label", `${item.alt}. Open larger.`);
         const img = document.createElement("img");
-        img.src = `assets/work/thumb/${item.id}.webp`;
+        img.src = item.thumb || `assets/work/thumb/${item.id}.webp`;
         img.alt = "";
         img.width = item.w;
         img.height = item.h;
@@ -817,14 +824,15 @@
       at = (i + items.length) % items.length;
       const item = items[at];
       image.classList.remove("is-in");
-      image.src = `assets/work/full/${item.id}.webp`;
+      image.src = item.full || `assets/work/full/${item.id}.webp`;
       image.alt = item.alt;
       void image.offsetWidth;
       image.classList.add("is-in");
       caption.textContent = `${KIND_LABEL[kind]}, ${item.sector}`;
       counter.textContent = `${at + 1} of ${items.length}`;
       // Warm the next one so stepping through feels instant.
-      new Image().src = `assets/work/full/${items[(at + 1) % items.length].id}.webp`;
+      const nextItem = items[(at + 1) % items.length];
+      new Image().src = nextItem.full || `assets/work/full/${nextItem.id}.webp`;
     };
     function open(i, from) {
       opener = from;
@@ -892,7 +900,7 @@
       (reduced ? [slice] : [slice, slice]).forEach((set, copy) =>
         set.forEach((client) => {
           const img = document.createElement("img");
-          img.src = `assets/clients/${client.id}.webp`;
+          img.src = client.src || `assets/clients/${client.id}.webp`;
           img.alt = copy ? "" : client.name || "Client logo";
           if (copy) img.setAttribute("aria-hidden", "true");
           img.width = 264;
@@ -913,6 +921,7 @@
     const form = $("[data-form]");
     if (!form) return;
     const status = $("[data-form-status]", form);
+    const startedAt = Date.now();
     const chips = $$(".chip", form);
     chips.forEach((chip) =>
       chip.addEventListener("click", () => {
@@ -955,8 +964,38 @@
         value("message") && `\n${value("message")}`,
       ].filter(Boolean);
       const subject = `New project enquiry${value("company") ? ` from ${value("company")}` : ""}`;
-      window.location.href = `mailto:info@xagencia.pro?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
-      status.textContent = "Your email app should now be open with the message ready. If nothing opened, write to info@xagencia.pro.";
+      const to = (window.XA_CONFIG || {}).email || "info@xagencia.pro";
+      const mailto = () => {
+        window.location.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join("\n"))}`;
+        status.textContent = `Your email app should now be open with the message ready. If nothing opened, write to ${to}.`;
+      };
+      const ajax = (window.XA_CONFIG || {}).ajax;
+      if (!ajax) return mailto();
+      data.append("action", "xa_enquiry");
+      data.append("needs", needs.join(", "));
+      data.append("started", String(startedAt));
+      const button = form.querySelector('[type="submit"]');
+      button.disabled = true;
+      status.textContent = "Sending…";
+      fetch(ajax, { method: "POST", body: data, credentials: "same-origin" })
+        .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+        .then(({ ok, json }) => {
+          if (ok && json && json.success) {
+            status.textContent = (json.data && json.data.message) || "Thank you. Your enquiry has been sent.";
+            form.reset();
+            chips.forEach((chip) => {
+              chip.setAttribute("aria-pressed", "false");
+              chip.classList.remove("is-on");
+            });
+          } else {
+            status.textContent = (json && json.data && json.data.message) || "";
+            if (!status.textContent) mailto();
+          }
+        })
+        .catch(mailto)
+        .finally(() => {
+          button.disabled = false;
+        });
     });
   })();
 })();

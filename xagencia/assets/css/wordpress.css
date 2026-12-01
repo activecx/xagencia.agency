@@ -1,0 +1,48 @@
+/* WordPress additions: admin bar, the form's hidden field, and ordinary pages and posts
+   in the Xagencia look. The home page design lives in site.css. */
+
+.admin-bar .header { top: 32px; }
+@media (max-width: 782px) { .admin-bar .header { top: 46px; } }
+@media (max-width: 600px) { .admin-bar .header { top: 0; } }
+
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.brief button[disabled] { opacity: 0.6; cursor: progress; }
+
+.page-head { padding-top: calc(var(--band) * 0.7); }
+.page-head .h2 { margin-bottom: 0.4em; }
+.page-meta { color: var(--muted); font-size: 15px; margin: 0; }
+
+.entry { max-width: 760px; font-size: 17px; line-height: 1.7; color: var(--paper); }
+.entry > * + * { margin-top: 1.1em; }
+.entry h2, .entry h3, .entry h4 { font-weight: 800; line-height: 1.2; margin-top: 1.8em; }
+.entry h2 { font-size: clamp(24px, 3vw, 32px); }
+.entry h3 { font-size: clamp(20px, 2.4vw, 24px); }
+.entry a { color: var(--rose); text-decoration: underline; text-underline-offset: 3px; }
+.entry a:hover { color: var(--white); }
+.entry img, .entry video, .entry iframe { max-width: 100%; height: auto; border-radius: 12px; }
+.entry figure { margin: 1.6em 0; }
+.entry figcaption, .wp-caption-text { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.entry blockquote { margin: 1.6em 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--crimson); font-style: italic; }
+.entry ul, .entry ol { padding-left: 1.3em; }
+.entry li + li { margin-top: 0.35em; }
+.entry pre, .entry code { font-family: ui-monospace, Consolas, monospace; font-size: 15px; background: var(--panel); border-radius: 8px; }
+.entry pre { padding: 16px; overflow-x: auto; }
+.entry table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.entry th, .entry td { border-bottom: 1px solid var(--rule); padding: 10px 8px; text-align: left; }
+.entry .alignwide, .entry .alignfull { max-width: none; }
+.entry input, .entry textarea, .entry select { font: inherit; font-size: 16px; color: var(--paper); background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px; max-width: 100%; }
+.entry input[type="submit"], .entry button { cursor: pointer; background: var(--grad-btn); border: 0; color: var(--white); font-weight: 700; border-radius: 999px; padding: 12px 22px; }
+
+.post-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; }
+@media (min-width: 48em) { .post-list { grid-template-columns: repeat(2, 1fr); } }
+.post-card { border: 1px solid var(--rule); border-radius: var(--r); background: var(--panel); overflow: hidden; }
+.post-card a { color: inherit; text-decoration: none; display: block; height: 100%; }
+.post-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.post-card__body { padding: 20px 22px 24px; }
+.post-card__title { font-size: 20px; font-weight: 800; margin: 0 0 8px; line-height: 1.25; }
+.post-card__text { color: var(--muted); font-size: 15px; margin: 0; }
+.post-card a:hover .post-card__title, .post-card a:focus-visible .post-card__title { color: var(--rose); }
+
+.pagination, .nav-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 32px; font-size: 15px; }
+.nav-links a, .nav-links span { padding: 8px 14px; border: 1px solid var(--rule); border-radius: 999px; color: var(--paper); text-decoration: none; }
+.nav-links .current { background: var(--crimson); border-color: var(--crimson); }

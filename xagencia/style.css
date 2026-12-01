@@ -1,0 +1,15 @@
+/*
+Theme Name: Xagencia
+Theme URI: https://www.xagencia.pro
+Author: X-Wise.ai
+Author URI: https://x-wise.ai
+Description: The Xagencia website: black ground, crimson, Montserrat, the two-chevron X, with an animated hero, service tabs, approach rail, filterable work gallery, client logos and an enquiry form. Every text and picture on the home page is editable under Appearance > Customize > Xagencia home page; work pictures and client logos under Work and Clients; form messages arrive by email and under Enquiries.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.8
+Requires PHP: 7.4
+License: Proprietary, for Xagencia
+Text Domain: xagencia
+*/
+
+/* The design lives in assets/css/site.css; WordPress pages and posts in assets/css/wordpress.css. */

@@ -1,7 +1,6 @@
----
-# cPanel Git deployment: copies the site into the live web root for xagencia.agency.
-# Triggered from cPanel > Git Version Control > Manage > Pull or Deploy > "Deploy HEAD Commit".
+# cPanel Git deployment for www.xagencia.pro: copies only the WordPress theme folder
+# into public_html/wp-content/themes/xagencia/. Does nothing when WordPress is not in public_html.
+# cPanel > Git Version Control > Manage > Pull or Deploy > "Update from Remote", then "Deploy HEAD Commit".
 deployment:
   tasks:
-    - export DEPLOYPATH=/home/xagenci1/public_html/
-    - /bin/cp -R index.html css js assets .htaccess $DEPLOYPATH
+    - if [ -d "$HOME/public_html/wp-content/themes" ]; then mkdir -p "$HOME/public_html/wp-content/themes/xagencia" && /bin/cp -R xagencia/. "$HOME/public_html/wp-content/themes/xagencia/"; else echo "No WordPress in public_html: nothing deployed"; fi
