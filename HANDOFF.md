@@ -78,6 +78,7 @@ This is a step-by-step guide for an assistant working in the **xagencia.pro** cP
 3. If the upload is refused for size, use cPanel **File Manager** instead:
    - Upload the zip to `public_html/wp-content/themes/`.
    - **Extract** it there. The result must be the folder `public_html/wp-content/themes/xagencia/`, with `style.css` directly inside it.
+
 **Then, for either option:** do not activate it yet. In **Appearance > Themes**, first click **Live Preview** on the Xagencia theme and check that the home page shows the new design.
 Then click **Activate**.
 
